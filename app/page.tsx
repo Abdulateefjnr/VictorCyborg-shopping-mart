@@ -15,6 +15,149 @@ export default function Home() {
     console.log("Searching for:", searchQuery);
   };
 
+  const productCategories = [
+    {
+      id: "fashion",
+      title: "Fashion",
+      subtitle: "Discover your everyday essentials",
+      products: [
+        {
+          name: "Classic White Hoodie",
+          image: "/products/hoodie-white.png",
+          description: "Comfortable everyday cotton hoodie.",
+          price: "$29.99",
+          color: "#E2E8F0",
+        },
+        {
+          name: "Premium Blue Hoodie",
+          image: "/products/hoodie-blue.png",
+          description: "Premium comfort with modern styling.",
+          price: "$34.99",
+          color: "#0891B2",
+        },
+        {
+          name: "Classic Grey Hoodie",
+          image: "/products/hoodie-grey.png",
+          description: "Relaxed fit for everyday wear.",
+          price: "$29.99",
+          color: "#64748B",
+        },
+        {
+          name: "Wireless Headphones",
+          image: "/products/headphones.png",
+          description: "Premium sound with modern comfort.",
+          price: "$79.99",
+          color: "#7C3AED",
+        },
+      ],
+    },
+    {
+      id: "tech",
+      title: "Tech",
+      subtitle: "Upgrade your everyday tech",
+      products: [
+        {
+          name: "Smart Watch",
+          image: "/products/smart-watch.png",
+          description: "Stay connected wherever you go.",
+          price: "$59.99",
+          color: "#047857",
+        },
+        {
+          name: "Wireless Earbuds",
+          image: "/products/earbuds.png",
+          description: "Crystal-clear sound without limits.",
+          price: "$39.99",
+          color: "#6366F1",
+        },
+        {
+          name: "Modern Table Lamp",
+          image: "/products/lamp.png",
+          description: "Beautiful lighting for your space.",
+          price: "$24.99",
+          color: "#D97706",
+        },
+        {
+          name: "Luxury Wall Clock",
+          image: "/products/clock.png",
+          description: "Timeless design for modern living.",
+          price: "$24.99",
+          color: "#475569",
+        },
+      ],
+    },
+    {
+      id: "home",
+      title: "Home",
+      subtitle: "Bring comfort and style into your space",
+      products: [
+        {
+          name: "Decorative Vase",
+          image: "/products/vase.png",
+          description: "Minimal elegance for your home.",
+          price: "$19.99",
+          color: "#0D9488",
+        },
+        {
+          name: "Classic White Hoodie",
+          image: "/products/hoodie-white.png",
+          description: "Soft cotton comfort for everyday wear.",
+          price: "$29.99",
+          color: "#E2E8F0",
+        },
+        {
+          name: "Premium Skincare",
+          image: "/products/skincare.png",
+          description: "Give your skin the care it deserves.",
+          price: "$39.99",
+          color: "#DB2777",
+        },
+        {
+          name: "Smart Watch",
+          image: "/products/smart-watch.png",
+          description: "Smart technology for everyday living.",
+          price: "$59.99",
+          color: "#047857",
+        },
+      ],
+    },
+    {
+      id: "beauty",
+      title: "Beauty",
+      subtitle: "Little luxuries for everyday living",
+      products: [
+        {
+          name: "Premium Skincare",
+          image: "/products/skincare.png",
+          description: "Give your skin the care it deserves.",
+          price: "$39.99",
+          color: "#DB2777",
+        },
+        {
+          name: "Luxury Beauty Set",
+          image: "/products/beauty-set.png",
+          description: "Your complete beauty essentials.",
+          price: "$49.99",
+          color: "#9333EA",
+        },
+        {
+          name: "Signature Perfume",
+          image: "/products/perfume.png",
+          description: "An unforgettable luxury fragrance.",
+          price: "$59.99",
+          color: "#B45309",
+        },
+        {
+          name: "Decorative Vase",
+          image: "/products/vase.png",
+          description: "A touch of elegance for your lifestyle.",
+          price: "$19.99",
+          color: "#0D9488",
+        },
+      ],
+    },
+  ];
+
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] font-sans">
       {/* Sticky Top Navbar */}
@@ -258,6 +401,131 @@ export default function Home() {
             ))}
           </div>
         </section>
+
+        {/* Product Category Collections */}
+        <div className="mt-12 space-y-16">
+          {productCategories.map((category) => (
+            <section
+              key={category.id}
+              id={category.id}
+              className="scroll-mt-44"
+            >
+              {/* Section Heading */}
+              <div className="flex items-end justify-between gap-4 mb-8">
+                <div>
+                  <p className="mb-2 text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#047857]">
+                    Explore our collection
+                  </p>
+
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A]">
+                    {category.title}
+                  </h2>
+
+                  <p className="mt-1 text-xs sm:text-sm text-slate-500">
+                    {category.subtitle}
+                  </p>
+                </div>
+
+                <Link
+                  href={`#${category.id}`}
+                  className="shrink-0 text-xs sm:text-sm font-semibold text-[#047857] hover:text-[#065F46]"
+                >
+                  View all →
+                </Link>
+              </div>
+
+              {/* Collection Container */}
+              <div className="rounded-[28px] bg-[#F5F7F7] border border-white p-3 sm:p-6 lg:p-8">
+                {/* Four Column Product Grid */}
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-8 sm:gap-6">
+                  {category.products.map((product, index) => {
+                    const featured = index % 2 === 1;
+
+                    return (
+                      <div
+                        key={product.name}
+                        className="group relative isolate flex flex-col items-center pt-2 pb-5 transition-transform duration-500 hover:-translate-y-2"
+                      >
+                        {/* Card Background */}
+                        <div
+                          style={{
+                            backgroundColor: featured
+                              ? product.color
+                              : "#FFFFFF",
+                          }}
+                          className={`absolute inset-x-0 top-[95px] sm:top-[110px] bottom-0 -z-10 rounded-2xl transition-all duration-500 ${
+                            featured
+                              ? "shadow-xl shadow-black/10"
+                              : "shadow-sm group-hover:shadow-lg"
+                          }`}
+                        />
+
+                        {/* Floating Product Image */}
+                        <div className="relative w-full h-[155px] sm:h-[190px] xl:h-[230px]">
+                          <Image
+                            src={product.image}
+                            alt={product.name}
+                            fill
+                            unoptimized
+                            loading={
+                              product.image === "/products/clock.png"
+                                ? "eager"
+                                : "lazy"
+                            }
+                            sizes="(max-width: 1024px) 50vw, 25vw"
+                            className="object-contain p-3 sm:p-5 drop-shadow-xl transition-transform duration-500 group-hover:scale-110 group-hover:-translate-y-2"
+                          />
+                        </div>
+
+                        {/* Product Information */}
+                        <div className="flex flex-1 flex-col items-center w-full px-3 sm:px-4 text-center">
+                          {/* Product Name */}
+                          <h3
+                            className={`text-sm sm:text-base font-extrabold leading-tight ${
+                              featured ? "text-white" : "text-[#0F172A]"
+                            }`}
+                          >
+                            {product.name}
+                          </h3>
+
+                          {/* Description */}
+                          <p
+                            className={`mt-2 text-[10px] sm:text-xs leading-relaxed min-h-[36px] ${
+                              featured ? "text-white/90" : "text-slate-500"
+                            }`}
+                          >
+                            {product.description}
+                          </p>
+
+                          {/* Product Price */}
+                          <p
+                            className={`mt-3 mb-4 text-lg sm:text-xl font-extrabold ${
+                              featured ? "text-white" : "text-[#0F172A]"
+                            }`}
+                          >
+                            {product.price}
+                          </p>
+
+                          {/* Add to Cart */}
+                          <button
+                            type="button"
+                            className={`mt-auto w-full sm:w-auto rounded-full px-3 sm:px-6 py-2.5 text-[9px] sm:text-[11px] font-bold tracking-wide transition-all duration-300 active:scale-95 hover:scale-105 ${
+                              featured
+                                ? "bg-white text-[#0F172A] hover:bg-slate-100"
+                                : "bg-[#047857] text-white hover:bg-[#065F46]"
+                            }`}
+                          >
+                            ADD TO CART
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </section>
+          ))}
+        </div>
       </main>
     </div>
   );

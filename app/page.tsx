@@ -15,6 +15,8 @@ export default function Home() {
     console.log("Searching for:", searchQuery);
   };
 
+  const [accountOpen, setAccountOpen] = useState(false);
+  const [cartOpen, setCartOpen] = useState(false);
   const productCategories = [
     {
       id: "fashion",
@@ -217,57 +219,360 @@ export default function Home() {
               </button>
             </form>
 
-            {/* Account & Cart */}
-            <div className="flex items-center gap-2 sm:gap-5 shrink-0">
-              {/* Account */}
-              <Link
-                href="/account"
-                className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#047857] hover:bg-[#ECFDF5] transition-colors"
-              >
-                <svg
-                  className="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.9"
-                  viewBox="0 0 24 24"
+            {/* Account & Cart Dropdowns */}
+            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+              {/* ACCOUNT DROPDOWN */}
+              <div className="relative">
+                <button
+                  onClick={() => {
+                    setAccountOpen(!accountOpen);
+                    setCartOpen(false);
+                  }}
+                  className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#047857] hover:bg-[#ECFDF5] transition-colors"
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"
-                  />
-                </svg>
-
-                <span className="hidden sm:inline">Account</span>
-              </Link>
-
-              {/* Cart */}
-              <Link
-                href="/cart"
-                className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#047857] hover:bg-[#ECFDF5] transition-colors"
-              >
-                <div className="relative">
                   <svg
                     className="w-5 h-5"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="1.9"
+                    strokeWidth="1.8"
                     viewBox="0 0 24 24"
                   >
                     <path
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"
+                      d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"
                     />
                   </svg>
 
-                  <span className="absolute -top-2 -right-2 bg-[#047857] text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
-                    2
-                  </span>
-                </div>
+                  <span className="hidden sm:inline">Account</span>
 
-                <span className="hidden sm:inline">Cart</span>
-              </Link>
+                  <svg
+                    className={`w-3.5 h-3.5 transition-transform ${accountOpen ? "rotate-180" : ""}`}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="m6 9 6 6 6-6"
+                    />
+                  </svg>
+                </button>
+
+                {accountOpen && (
+                  <div className="absolute right-0 top-full mt-3 w-64 bg-white rounded-2xl shadow-xl border border-slate-100 p-2 z-50">
+                    <div className="px-3 py-3 border-b border-slate-100 mb-2">
+                      <p className="text-sm font-bold text-slate-900">
+                        My Account
+                      </p>
+                      <p className="text-xs text-slate-500 mt-1">
+                        Manage your profile and orders
+                      </p>
+                    </div>
+
+                    <Link
+                      href="/login"
+                      onClick={() => setAccountOpen(false)}
+                      className="flex items-center gap-3 p-3 rounded-xl hover:bg-[#ECFDF5] group transition"
+                    >
+                      <span className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center group-hover:bg-emerald-100">
+                        <svg
+                          className="w-5 h-5 text-slate-600 group-hover:text-[#047857]"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.1a7.5 7.5 0 0115 0"
+                          />
+                        </svg>
+                      </span>
+                      <span>
+                        <span className="block text-sm font-semibold text-slate-800">
+                          Sign in / Sign up
+                        </span>
+                        <span className="text-xs text-slate-500">
+                          Access your account
+                        </span>
+                      </span>
+                    </Link>
+
+                    <Link
+                      href="/account"
+                      onClick={() => setAccountOpen(false)}
+                      className="flex items-center gap-3 p-3 rounded-xl hover:bg-[#ECFDF5] group transition"
+                    >
+                      <span className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center group-hover:bg-emerald-100">
+                        <svg
+                          className="w-5 h-5 text-slate-600 group-hover:text-[#047857]"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M12 12a4 4 0 100-8 4 4 0 000 8zm-7 9a7 7 0 0114 0"
+                          />
+                        </svg>
+                      </span>
+                      <span>
+                        <span className="block text-sm font-semibold text-slate-800">
+                          My Profile
+                        </span>
+                        <span className="text-xs text-slate-500">
+                          Personal information
+                        </span>
+                      </span>
+                    </Link>
+
+                    <Link
+                      href="/wishlist"
+                      onClick={() => setAccountOpen(false)}
+                      className="flex items-center gap-3 p-3 rounded-xl hover:bg-[#ECFDF5] group transition"
+                    >
+                      <span className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center group-hover:bg-emerald-100">
+                        <svg
+                          className="w-5 h-5 text-slate-600 group-hover:text-[#047857]"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 00-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 00-.1-7.8z"
+                          />
+                        </svg>
+                      </span>
+                      <span>
+                        <span className="block text-sm font-semibold text-slate-800">
+                          Wishlist
+                        </span>
+                        <span className="text-xs text-slate-500">
+                          Your saved products
+                        </span>
+                      </span>
+                    </Link>
+
+                    <Link
+                      href="/orders"
+                      onClick={() => setAccountOpen(false)}
+                      className="flex items-center gap-3 p-3 rounded-xl hover:bg-[#ECFDF5] group transition"
+                    >
+                      <span className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center group-hover:bg-emerald-100">
+                        <svg
+                          className="w-5 h-5 text-slate-600 group-hover:text-[#047857]"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M3 7h18M5 7l1 13h12l1-13M9 7V5a3 3 0 014-4 3 3 0 013 4v2"
+                          />
+                        </svg>
+                      </span>
+                      <span>
+                        <span className="block text-sm font-semibold text-slate-800">
+                          Track Orders
+                        </span>
+                        <span className="text-xs text-slate-500">
+                          Check your order status
+                        </span>
+                      </span>
+                    </Link>
+                  </div>
+                )}
+              </div>
+
+              {/* CART / SHOPPING DROPDOWN */}
+              <div className="relative">
+                <button
+                  onClick={() => {
+                    setCartOpen(!cartOpen);
+                    setAccountOpen(false);
+                  }}
+                  className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#047857] hover:bg-[#ECFDF5] transition-colors"
+                >
+                  <div className="relative">
+                    <svg
+                      className="w-5 h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272"
+                      />
+                    </svg>
+                    <span className="absolute -top-2 -right-2 bg-[#047857] text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                      2
+                    </span>
+                  </div>
+
+                  <span className="hidden sm:inline">Shopping</span>
+
+                  <svg
+                    className={`w-3.5 h-3.5 transition-transform ${cartOpen ? "rotate-180" : ""}`}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="m6 9 6 6 6-6"
+                    />
+                  </svg>
+                </button>
+
+                {cartOpen && (
+                  <div className="absolute right-0 top-full mt-3 w-64 bg-white rounded-2xl shadow-xl border border-slate-100 p-2 z-50">
+                    <div className="px-3 py-3 border-b border-slate-100 mb-2">
+                      <p className="text-sm font-bold text-slate-900">
+                        Shopping
+                      </p>
+                      <p className="text-xs text-slate-500 mt-1">
+                        Explore and shop with ease
+                      </p>
+                    </div>
+
+                    <Link
+                      href="/"
+                      onClick={() => setCartOpen(false)}
+                      className="flex items-center gap-3 p-3 rounded-xl hover:bg-[#ECFDF5] group transition"
+                    >
+                      <span className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center group-hover:bg-emerald-100">
+                        <svg
+                          className="w-5 h-5 text-slate-600 group-hover:text-[#047857]"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="m3 10 9-7 9 7v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"
+                          />
+                        </svg>
+                      </span>
+                      <span>
+                        <span className="block text-sm font-semibold text-slate-800">
+                          Home
+                        </span>
+                        <span className="text-xs text-slate-500">
+                          Back to homepage
+                        </span>
+                      </span>
+                    </Link>
+
+                    <Link
+                      href="/shop"
+                      onClick={() => setCartOpen(false)}
+                      className="flex items-center gap-3 p-3 rounded-xl hover:bg-[#ECFDF5] group transition"
+                    >
+                      <span className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center group-hover:bg-emerald-100">
+                        <svg
+                          className="w-5 h-5 text-slate-600 group-hover:text-[#047857]"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v6H4zM13 14h7v6h-7z"
+                          />
+                        </svg>
+                      </span>
+                      <span>
+                        <span className="block text-sm font-semibold text-slate-800">
+                          Shop / Categories
+                        </span>
+                        <span className="text-xs text-slate-500">
+                          Browse all products
+                        </span>
+                      </span>
+                    </Link>
+
+                    <Link
+                      href="/cart"
+                      onClick={() => setCartOpen(false)}
+                      className="flex items-center gap-3 p-3 rounded-xl hover:bg-[#ECFDF5] group transition"
+                    >
+                      <span className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center group-hover:bg-emerald-100">
+                        <svg
+                          className="w-5 h-5 text-slate-600 group-hover:text-[#047857]"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218l2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272"
+                          />
+                        </svg>
+                      </span>
+                      <span>
+                        <span className="block text-sm font-semibold text-slate-800">
+                          My Cart
+                        </span>
+                        <span className="text-xs text-slate-500">
+                          Review your items
+                        </span>
+                      </span>
+                    </Link>
+
+                    <Link
+                      href="/checkout"
+                      onClick={() => setCartOpen(false)}
+                      className="flex items-center gap-3 p-3 rounded-xl hover:bg-[#ECFDF5] group transition"
+                    >
+                      <span className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center group-hover:bg-emerald-100">
+                        <svg
+                          className="w-5 h-5 text-slate-600 group-hover:text-[#047857]"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M4 4h16v16H4zM8 9h8M8 13h5"
+                          />
+                        </svg>
+                      </span>
+                      <span>
+                        <span className="block text-sm font-semibold text-slate-800">
+                          Checkout
+                        </span>
+                        <span className="text-xs text-slate-500">
+                          Complete your purchase
+                        </span>
+                      </span>
+                    </Link>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
 

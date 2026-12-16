@@ -831,6 +831,98 @@ export default function Home() {
             </section>
           ))}
         </div>
+
+        {/* Trending Products */}
+
+        <section id="collections" className="mt-12 sm:mt-16">
+          {/* Section Heading */}
+          <div className="flex items-center justify-between mb-6">
+            <div>
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A]">
+                Trending Products
+              </h2>
+              <p className="mt-1 text-xs sm:text-sm text-slate-500">
+                Discover our popular picks.
+              </p>
+            </div>
+
+            <Link
+              href="/products"
+              className="text-xs sm:text-sm font-semibold text-[#047857] hover:text-[#065F46]"
+            >
+              View all →
+            </Link>
+          </div>
+
+          {/* Four Mixed Products */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-8 sm:gap-6">
+            {productCategories.slice(0, 4).map((category) => {
+              const product = category.products[0];
+
+              if (!product) return null;
+
+              return (
+                <div
+                  key={product.name}
+                  className="group relative isolate flex flex-col items-center pt-2 pb-5 transition-transform duration-500 hover:-translate-y-2"
+                >
+                  {/* Card Background */}
+
+                  {/* Card Background */}
+                  <div
+                    style={{
+                      backgroundColor: [
+                        "#E8F1FF", // Soft blue
+                        "#E9F7EF", // Soft green
+                        "#FFF1E6", // Soft peach
+                        "#F5EAFE", // Soft purple
+                      ][productCategories.indexOf(category) % 4],
+                    }}
+                    className="absolute inset-x-0 top-[95px] sm:top-[110px] bottom-0 -z-10 rounded-2xl transition-all duration-500 shadow-sm group-hover:shadow-lg"
+                  />
+
+                  {/* Floating Product Image */}
+                  <div className="relative w-full h-[155px] sm:h-[190px] xl:h-[230px]">
+                    <Image
+                      src={product.image}
+                      alt={product.name}
+                      fill
+                      unoptimized
+                      sizes="(max-width: 1024px) 50vw, 25vw"
+                      className="object-contain p-3 sm:p-5 drop-shadow-xl transition-transform duration-500 group-hover:scale-110 group-hover:-translate-y-2"
+                    />
+                  </div>
+
+                  {/* Product Information */}
+                  <div className="flex flex-1 flex-col items-center w-full px-3 sm:px-4 text-center">
+                    {/* Product Name */}
+                    <h3 className="text-sm sm:text-base font-extrabold leading-tight text-[#0F172A]">
+                      {product.name}
+                    </h3>
+
+                    {/* Description */}
+                    <p className="mt-2 text-[10px] sm:text-xs leading-relaxed min-h-[36px] text-slate-500">
+                      {product.description}
+                    </p>
+
+                    {/* Product Price */}
+                    <p className="mt-3 mb-4 text-lg sm:text-xl font-extrabold text-[#0F172A]">
+                      {product.price}
+                    </p>
+
+                    {/* Add to Cart */}
+                    <button
+                      type="button"
+                      className="mt-auto w-full sm:w-auto rounded-full px-3 sm:px-6 py-2.5 text-[9px] sm:text-[11px] font-bold tracking-wide transition-all duration-300 active:scale-95 hover:scale-105 bg-[#047857] text-white hover:bg-[#065F46]"
+                    >
+                      ADD TO CART
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
       </main>
     </div>
   );

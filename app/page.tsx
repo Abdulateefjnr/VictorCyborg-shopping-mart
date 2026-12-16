@@ -2,10 +2,17 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { startTransition, useEffect, useState, type FormEvent } from "react";
 
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState("");
+  const [currentYear, setCurrentYear] = useState<number | null>(null);
+
+  useEffect(() => {
+    startTransition(() => {
+      setCurrentYear(new Date().getFullYear());
+    });
+  }, []);
 
   const handleSearch = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -924,6 +931,251 @@ export default function Home() {
           </div>
         </section>
       </main>
+      <footer className="bg-neutral-950 text-neutral-300 border-t border-neutral-800">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+              {/* Brand Column (Takes up 2 columns on large screens) */}
+              <div className="lg:col-span-2 space-y-4">
+                <Link href="/" className="flex items-center gap-3">
+                  <img
+                    src="/logo.png"
+                    alt="Victorcyborg Mart"
+                    className="h-8 w-auto brightness-0 invert"
+                  />
+                  <span className="text-xl font-bold tracking-tight text-white">
+                    Victorcyborg Mart
+                  </span>
+                </Link>
+                <p className="text-sm text-neutral-400 max-w-sm leading-relaxed">
+                  Smart shopping. Better choices. Discover quality everyday
+                  essentials across fashion, tech, home, and beauty.
+                </p>
+
+                {/* Newsletter Signup */}
+                <div className="pt-2">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-white mb-2">
+                    Get 10% off your first order
+                  </p>
+                  <form className="flex max-w-sm gap-2">
+                    <input
+                      type="email"
+                      placeholder="Enter your email"
+                      required
+                      className="w-full rounded-lg bg-neutral-900 border border-neutral-800 px-3.5 py-2 text-sm text-white placeholder-neutral-500 focus:border-white focus:outline-none"
+                    />
+                    <button
+                      type="submit"
+                      className="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-black hover:bg-neutral-200 transition-colors shrink-0"
+                    >
+                      Subscribe
+                    </button>
+                  </form>
+                </div>
+              </div>
+
+              {/* Categories Column */}
+              <div>
+                <h3 className="text-sm font-semibold uppercase tracking-wider text-white mb-4">
+                  Categories
+                </h3>
+                <ul className="space-y-2.5 text-sm">
+                  <li>
+                    <Link
+                      href="/collections/fashion"
+                      className="hover:text-white transition-colors"
+                    >
+                      Fashion
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/collections/tech"
+                      className="hover:text-white transition-colors"
+                    >
+                      Tech
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/collections/home"
+                      className="hover:text-white transition-colors"
+                    >
+                      Home
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/collections/beauty"
+                      className="hover:text-white transition-colors"
+                    >
+                      Beauty
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/new-arrivals"
+                      className="hover:text-white transition-colors"
+                    >
+                      New Arrivals
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Company Column */}
+              <div>
+                <h3 className="text-sm font-semibold uppercase tracking-wider text-white mb-4">
+                  Company
+                </h3>
+                <ul className="space-y-2.5 text-sm">
+                  <li>
+                    <Link
+                      href="/about"
+                      className="hover:text-white transition-colors"
+                    >
+                      About Us
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/collections"
+                      className="hover:text-white transition-colors"
+                    >
+                      Collections
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/contact"
+                      className="hover:text-white transition-colors"
+                    >
+                      Contact
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/careers"
+                      className="hover:text-white transition-colors"
+                    >
+                      Careers
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Customer Care Column */}
+              <div>
+                <h3 className="text-sm font-semibold uppercase tracking-wider text-white mb-4">
+                  Support
+                </h3>
+                <ul className="space-y-2.5 text-sm">
+                  <li>
+                    <Link
+                      href="/faq"
+                      className="hover:text-white transition-colors"
+                    >
+                      FAQs
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/shipping"
+                      className="hover:text-white transition-colors"
+                    >
+                      Shipping & Returns
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/track-order"
+                      className="hover:text-white transition-colors"
+                    >
+                      Track Order
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/privacy"
+                      className="hover:text-white transition-colors"
+                    >
+                      Privacy Policy
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/terms"
+                      className="hover:text-white transition-colors"
+                    >
+                      Terms of Service
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Bottom Bar */}
+            <div className="mt-14 pt-8 border-t border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+              <p>
+                © {currentYear ?? ""} Victorcyborg Mart. All rights reserved.
+              </p>
+
+              {/* Payment Badges */}
+              <div className="flex flex-wrap items-center gap-3">
+                {/* Visa */}
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-neutral-900 border border-neutral-800 text-neutral-400 text-sm">
+                  <svg
+                    className="w-6 h-4 text-neutral-200"
+                    viewBox="0 0 36 12"
+                    fill="currentColor"
+                  >
+                    <path d="M13.5 11.6L15.3 0.4H18.2L16.4 11.6H13.5ZM26.8 0.7C26.2 0.5 25.3 0.2 24.2 0.2C21.3 0.2 19.3 1.7 19.3 3.9C19.3 5.5 20.8 6.4 21.9 7C23 7.5 23.4 7.9 23.4 8.4C23.4 9.1 22.5 9.5 21.7 9.5C20.5 9.5 19.9 9.3 18.9 8.9L18.5 8.7L18.1 11.2C18.8 11.5 20.1 11.8 21.4 11.8C24.5 11.8 26.5 10.3 26.5 8C26.5 6.7 25.7 5.7 24 4.9C23 4.4 22.3 4 22.3 3.5C22.3 3 22.9 2.5 24 2.5C24.9 2.5 25.6 2.7 26.1 2.9L26.4 3L26.8 0.7ZM34.1 0.4H31.8C31.1 0.4 30.6 0.6 30.3 1.3L26 11.6H29.1L29.7 9.9H33.5L33.9 11.6H36.6L34.1 0.4ZM30.5 7.6C30.8 6.9 31.8 4.2 31.8 4.2C31.8 4.2 32.1 3.5 32.2 3L32.4 4.1C32.4 4.1 33 7 33.1 7.6H30.5ZM11.1 0.4L8.2 8.1L7.9 6.5C7.4 4.7 5.7 2.8 3.8 1.8L6.4 11.6H9.5L14.2 0.4H11.1Z" />
+                    <path d="M5.5 0.4H0.7L0.6 0.6C4.4 1.6 6.9 3.9 7.9 6.5L6.8 1.3C6.6 0.6 6.1 0.4 5.5 0.4Z" />
+                  </svg>
+                  Visa
+                </span>
+
+                {/* Mastercard */}
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-neutral-900 border border-neutral-800 text-neutral-400 text-sm">
+                  <svg className="w-5 h-4" viewBox="0 0 24 16" fill="none">
+                    <circle cx="8.5" cy="8" r="6.5" fill="#EB001B" />
+                    <circle
+                      cx="15.5"
+                      cy="8"
+                      r="6.5"
+                      fill="#F79E1B"
+                      fillOpacity="0.85"
+                    />
+                  </svg>
+                  Mastercard
+                </span>
+
+                {/* PayPal */}
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-neutral-900 border border-neutral-800 text-neutral-400 text-sm">
+                  <svg
+                    className="w-4 h-4 text-[#0079C1]"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.93 4.778-4.005 7.201-9.138 7.201h-2.19a.563.563 0 0 0-.556.479l-1.187 7.527h-.506l-.24 1.516a.56.56 0 0 0 .554.647h3.882c.46 0 .85-.334.922-.788.06-.26.76-4.852.816-5.09a.932.932 0 0 1 .923-.788h.58c3.76 0 6.705-1.528 7.565-5.946.36-1.847.174-3.388-.777-4.471z" />
+                  </svg>
+                  PayPal
+                </span>
+
+                {/* Apple Pay */}
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-neutral-900 border border-neutral-800 text-neutral-400 text-sm">
+                  <svg
+                    className="w-4 h-4 text-neutral-200"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.96 1.07.08 2.16-.52 2.83-1.33z" />
+                  </svg>
+                  Apple Pay
+                </span>
+              </div>
+            </div>
+          </div>
+        </footer>
     </div>
   );
 }

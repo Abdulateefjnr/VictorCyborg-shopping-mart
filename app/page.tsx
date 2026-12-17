@@ -280,7 +280,7 @@ export default function Home() {
                     </div>
 
                     <Link
-                      href="/login"
+                      href="/auth/login"
                       onClick={() => setAccountOpen(false)}
                       className="flex items-center gap-3 p-3 rounded-xl hover:bg-[#ECFDF5] group transition"
                     >

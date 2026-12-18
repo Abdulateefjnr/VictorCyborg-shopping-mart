@@ -258,6 +258,7 @@ export default function Home() {
             {/* Account, Wishlist and Cart */}
             <div className="flex items-center gap-1 sm:gap-2 shrink-0">
               {/* Account Dropdown */}
+
               <div className="relative">
                 <button
                   onClick={() => {
@@ -299,35 +300,115 @@ export default function Home() {
                         name: "Sign in / Sign up",
                         description: "Access your account",
                         href: "/login",
+                        icon: (
+                          <svg
+                            className="w-5 h-5"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.7"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"
+                            />
+                          </svg>
+                        ),
                       },
                       {
                         name: "My Profile",
                         description: "Personal information",
                         href: "/account",
+                        icon: (
+                          <svg
+                            className="w-5 h-5"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.7"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM4 21a8 8 0 0116 0"
+                            />
+                          </svg>
+                        ),
                       },
                       {
                         name: "Wishlist",
                         description: "Your saved products",
                         href: "/wishlist",
+                        icon: (
+                          <svg
+                            className="w-5 h-5"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.7"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 000-7.78z"
+                            />
+                          </svg>
+                        ),
                       },
                       {
                         name: "Track Orders",
                         description: "Check your order status",
                         href: "/orders",
+                        icon: (
+                          <svg
+                            className="w-5 h-5"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.7"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              d="M3 7h18M5 7l1.5 13h11L19 7M9 7V5a3 3 0 016 0v2"
+                            />
+                          </svg>
+                        ),
                       },
                     ].map((item) => (
                       <Link
                         key={item.name}
                         href={item.href}
                         onClick={() => setAccountOpen(false)}
-                        className="block px-3 py-3 rounded-lg hover:bg-[#F0F5F1] transition-colors"
+                        className="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-[#F0F5F1] transition-colors group"
                       >
-                        <span className="block text-sm font-semibold text-[#14251F]">
-                          {item.name}
+                        <span className="flex items-center justify-center w-9 h-9 rounded-lg bg-[#F0F5F1] text-[#08765B] group-hover:bg-white transition-colors">
+                          {item.icon}
                         </span>
-                        <span className="text-xs text-slate-500">
-                          {item.description}
+
+                        <span className="flex-1 min-w-0">
+                          <span className="block text-sm font-semibold text-[#14251F]">
+                            {item.name}
+                          </span>
+                          <span className="block text-xs text-slate-500">
+                            {item.description}
+                          </span>
                         </span>
+
+                        <svg
+                          className="w-4 h-4 text-slate-400 group-hover:text-[#08765B] transition-colors"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M9 5l7 7-7 7"
+                          />
+                        </svg>
                       </Link>
                     ))}
                   </div>
@@ -356,6 +437,7 @@ export default function Home() {
               </Link>
 
               {/* Shopping Cart Dropdown */}
+
               <div className="relative">
                 <button
                   onClick={() => {
@@ -401,35 +483,122 @@ export default function Home() {
                         name: "Home",
                         description: "Back to homepage",
                         href: "/",
+                        icon: (
+                          <svg
+                            className="w-5 h-5"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.7"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              d="M3 10.5L12 3l9 7.5M5.25 9v11.25h13.5V9M9 20.25v-6h6v6"
+                            />
+                          </svg>
+                        ),
                       },
                       {
                         name: "Shop / Categories",
                         description: "Browse all products",
                         href: "/shop",
+                        icon: (
+                          <svg
+                            className="w-5 h-5"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.7"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              d="M3 4.5h7.5V12H3zM13.5 4.5H21V12h-7.5zM3 15h7.5v7.5H3zM13.5 15H21v7.5h-7.5z"
+                            />
+                          </svg>
+                        ),
                       },
                       {
                         name: "My Cart",
                         description: "Review your items",
                         href: "/cart",
+                        icon: (
+                          <svg
+                            className="w-5 h-5"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.7"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272"
+                            />
+                            <circle cx="8.25" cy="20.25" r="1" />
+                            <circle cx="18" cy="20.25" r="1" />
+                          </svg>
+                        ),
                       },
                       {
                         name: "Checkout",
                         description: "Complete your purchase",
                         href: "/checkout",
+                        icon: (
+                          <svg
+                            className="w-5 h-5"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.7"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              d="M4.5 3.75h15v16.5h-15zM8 8h8M8 12h5M8 16h3"
+                            />
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              d="M15.5 15.5l1.5 1.5 3-3"
+                            />
+                          </svg>
+                        ),
                       },
                     ].map((item) => (
                       <Link
                         key={item.name}
                         href={item.href}
                         onClick={() => setCartOpen(false)}
-                        className="block px-3 py-3 rounded-lg hover:bg-[#F0F5F1] transition-colors"
+                        className="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-[#F0F5F1] transition-colors group"
                       >
-                        <span className="block text-sm font-semibold text-[#14251F]">
-                          {item.name}
+                        <span className="flex items-center justify-center w-9 h-9 rounded-lg bg-[#F0F5F1] text-[#08765B] group-hover:bg-white transition-colors">
+                          {item.icon}
                         </span>
-                        <span className="text-xs text-slate-500">
-                          {item.description}
+
+                        <span className="flex-1 min-w-0">
+                          <span className="block text-sm font-semibold text-[#14251F]">
+                            {item.name}
+                          </span>
+                          <span className="block text-xs text-slate-500">
+                            {item.description}
+                          </span>
                         </span>
+
+                        <svg
+                          className="w-4 h-4 text-slate-400 group-hover:text-[#08765B] transition-colors"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M9 5l7 7-7 7"
+                          />
+                        </svg>
                       </Link>
                     ))}
                   </div>
